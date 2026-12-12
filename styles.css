@@ -158,7 +158,7 @@ h1,h2,h3{margin:0;color:var(--ink);text-wrap:balance}
 @media (min-width:961px){.nav .nav-home{display:none}}
 
 /* ------------------------------------------------------------------ */
-/* 7. Portada: el número es el ángulo del objeto                      */
+/* 7. Portada: 360° detrás, el objeto quieto adelante                 */
 /* ------------------------------------------------------------------ */
 .portada{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(600px,calc(100svh - var(--header-h)),920px);display:flex;flex-direction:column;justify-content:flex-end}
 .portada-num{position:absolute;z-index:0;top:clamp(16px,3svh,34px);left:max(var(--gutter),calc((100% - var(--max)) / 2));margin-left:-.02em;font-size:min(46vw,67svh,640px);color:var(--coral);user-select:none}
@@ -575,6 +575,29 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
   .filtros{gap:0 18px}
 }
 @media (max-height:640px) and (min-width:761px){.portada-texto .bajada{display:none}}
+
+/* ------------------------------------------------------------------ */
+/* Pantalla de carga: solo al entrar al sitio (la clase la pone head) */
+/* ------------------------------------------------------------------ */
+.carga{display:none}
+.carga-on .carga{display:grid;place-items:center;position:fixed;inset:0;z-index:300;touch-action:none;cursor:progress;transition:background-color .45s linear}
+.carga-orbita{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:var(--orbita-o,1)}
+.carga-orbita path{fill:none;stroke:var(--crema);stroke-linecap:round;stroke-linejoin:round}
+.carga-orbita circle{fill:var(--crema)}
+.carga-logo{position:relative;width:min(36vw,38vh,252px);height:auto;overflow:visible;color:var(--crema);transform-origin:0 0;will-change:transform;animation:cargaLogo .5s linear both}
+.carga-logo .bajada-logo{transition:opacity .22s linear}
+@keyframes cargaLogo{from{opacity:0}}
+.carga-on .marca svg{visibility:hidden}
+.carga-on .portada-num{clip-path:inset(100% -4% -4% -4%)}
+.carga-on .portada .objeto,.carga-on .portada-pie,.carga-on .header-inner>:not(.marca){opacity:0}
+.carga-sale .carga{background-color:transparent;pointer-events:none}
+.carga-sale .carga-logo{transition:color .4s linear .15s}
+.carga-interna .carga{transition:background-color .45s linear .6s}
+.carga-interna .carga-logo{transition:color .4s linear .6s}
+.carga-sale .carga-logo .bajada-logo{opacity:0}
+.carga-sale .portada-num{clip-path:inset(-4%);transition:clip-path .85s var(--ease) .52s}
+.carga-sale .portada .objeto{opacity:1;transition:opacity .55s linear .6s}
+.carga-sale .portada-pie,.carga-sale .header-inner>:not(.marca){opacity:1;transition:opacity .45s linear .9s}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

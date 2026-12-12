@@ -5,6 +5,7 @@
    <div class="objeto" id="x" data-objeto="assets/3d/fluente.bin"> … </div>
    <div data-mando="x"> control de giro y botones [data-modo] </div>
 
+   · Arranca quieto; con data-vuelta da una vuelta completa al entrar en pantalla.
    · Se gira arrastrando, con las flechas del teclado o con el control.
    · La órbita tiene profundidad real: pasa por detrás y por delante.
    · "Volumen / Plano" corre un corte vertical entre el render y el dibujo técnico.
@@ -59,7 +60,7 @@ void main(){
     canvas.className = 'objeto-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
-    if (!gl || !gl.getExtension('OES_element_index_uint')) return;
+    if (!gl || !gl.getExtension('OES_element_index_uint')) { root.dataset.estado = 'listo'; return; }
 
     const num = (k, d) => (root.dataset[k] !== undefined ? parseFloat(root.dataset[k]) : d);
     const cfg = { rest: num('angulo', -62), tilt: num('alto', 12), orbit: num('orbita', 1.2), roll: num('giroOrbita', -13), orbitY: num('orbitaY', 0.05), tiltO: num('planoOrbita', 12) };
@@ -71,8 +72,9 @@ void main(){
     const modeBtns = [...mando.querySelectorAll('[data-modo]')];
 
     let prog, loc, bufs = null, meta = null, dpr = 1, W = 0, H = 0;
-    let turn = reduced ? 0 : -360; // grados que faltan para completar la vuelta de entrada
-    let vel = 0, cut = 1, cutTo = 1, sat = 40, visible = false, raf = 0, last = 0, introT = reduced ? 1 : 0, ready = false;
+    const spin = !reduced && 'vuelta' in root.dataset;
+    let turn = spin ? -360 : 0; // grados que faltan para completar la vuelta de entrada
+    let vel = 0, cut = 1, cutTo = 1, sat = 40, visible = false, raf = 0, last = 0, introT = spin ? 0 : 1, ready = false, orbA = 1;
     let col = {};
 
     const colors = () => {
@@ -105,12 +107,17 @@ void main(){
       if (w && h2 && (w !== W || h2 !== H)) { canvas.width = W = w; canvas.height = H = h2; }
     };
 
+    const tl = cfg.tilt * rad;
+    const camera = (w, h) => {
+      const m = Math.min(w, h), P = persp(26 * rad, 1, 0.1, 60);
+      for (let i = 0; i < 16; i += 4) { P[i] *= (m / w) * view.zoom; P[i + 1] *= (m / h) * view.zoom; }
+      return mul(mul(trs(view.x, view.y, 0), P), mul(trs(0, 0, -4.98), rotX(tl)));
+    };
+    const orbitM = () => mul(trs(0, cfg.orbitY, 0, cfg.orbit), mul(rotZ(cfg.roll * rad), rotX(cfg.tiltO * rad)));
+
     const draw = () => {
       if (!ready || !W) return;
-      const f = 26 * rad, m = Math.min(W, H), P = persp(f, 1, 0.1, 60);
-      for (let i = 0; i < 16; i += 4) { P[i] *= (m / W) * view.zoom; P[i + 1] *= (m / H) * view.zoom; }
-      const tl = cfg.tilt * rad;
-      const cam = mul(mul(trs(view.x, view.y, 0), P), mul(trs(0, 0, -4.98), rotX(tl)));
+      const cam = camera(W, H);
       gl.useProgram(prog); gl.uniform2f(loc.h, 0, 0); gl.uniform3f(loc.e, 0, Math.sin(tl), Math.cos(tl));
       const ang = (cfg.rest + turn) * rad;
       const body = rotY(ang);
@@ -144,9 +151,9 @@ void main(){
       gl.disable(gl.SCISSOR_TEST);
 
       // Órbita con profundidad real
-      if (cfg.orbit > 0) {
-        const o = mul(trs(0, cfg.orbitY, 0, cfg.orbit), mul(rotZ(cfg.roll * rad), rotX(cfg.tiltO * rad)));
-        gl.uniform1f(loc.k, 1); gl.uniform1f(loc.a, 1); gl.uniform3fv(loc.c0, col.orbit);
+      if (cfg.orbit > 0 && orbA > 0) {
+        const o = orbitM();
+        gl.uniform1f(loc.k, 1); gl.uniform1f(loc.a, orbA); gl.uniform3fv(loc.c0, col.orbit);
         gl.uniformMatrix4fv(loc.v, false, cam); gl.uniformMatrix4fv(loc.m, false, o);
         use(bufs.rp, 3, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufs.ri); gl.drawElements(gl.TRIANGLES, bufs.rn, gl.UNSIGNED_SHORT, 0);
         const s = (sat + turn * 0.5) * rad;
@@ -189,6 +196,20 @@ void main(){
     new MutationObserver(() => { colors(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); ready = false; root.classList.remove('is-vivo'); mando.classList.remove('is-vivo'); });
 
+    /* Para la pantalla de carga: dónde cae la órbita en pantalla y con qué opacidad se ve */
+    root.objeto3d = {
+      orbita(n) {
+        colors(); const r = root.getBoundingClientRect(); if (!r.width || !r.height) return null;
+        const M = mul(camera(r.width, r.height), orbitM());
+        const at = (x, y, z) => { const w = M[3] * x + M[7] * y + M[11] * z + M[15]; return [r.left + (((M[0] * x + M[4] * y + M[8] * z + M[12]) / w) * 0.5 + 0.5) * r.width, r.top + (0.5 - ((M[1] * x + M[5] * y + M[9] * z + M[13]) / w) * 0.5) * r.height]; };
+        const pts = Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * Math.PI; return at(Math.cos(a), 0, Math.sin(a)); });
+        const a = at(0, 0, 1), b = at(0, 0.1, 1), unit = Math.hypot(a[0] - b[0], a[1] - b[1]) * 10; // px por radio
+        return { pts, trazo: unit * 0.0124, punto: unit * 0.03 };
+      },
+      verOrbita(a) { orbA = a; kick(); },
+    };
+    const avisar = () => { root.dataset.estado = 'listo'; root.dispatchEvent(new Event('objeto:listo')); };
+
     let asked = false;
     const load = async () => {
       if (asked) return; asked = true;
@@ -196,7 +217,7 @@ void main(){
         const res = await fetch(root.dataset.objeto); if (!res.ok) return;
         if (!build(await res.arrayBuffer())) return;
         root.prepend(canvas); colors(); size(); ready = true; root.classList.add('is-vivo'); mando.classList.add('is-vivo'); kick();
-      } catch (e) { /* queda la imagen fija */ }
+      } catch (e) { /* queda la imagen fija */ } finally { avisar(); }
     };
     new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) { load(); last = performance.now(); kick(); } }), { rootMargin: '200px 0px' }).observe(root);
   };

@@ -17,6 +17,15 @@ Logo: versión geométrica 2026. En el header va solo "JFL" (a ese tamaño
 "Studio 360" no se lee); la versión completa va en el pie y en la imagen para
 compartir. Los cuatro archivos están en assets/logo/.
 
+Pantalla de carga:
+- Aparece al entrar al sitio o recargar, nunca al pasar de una página a otra.
+- La órbita avanza con lo que de verdad falta cargar (tipografías, imágenes y
+  objeto 3D). Se completa en 1,5 s si todo carga rápido y
+  nunca espera más de 5,5 s.
+- Al cerrarse, el logo viaja al header y la órbita se abre hasta rodear el
+  producto. La portada después queda quieta: el objeto gira solo si lo arrastran.
+- Con "reducir movimiento" activado en el sistema no se muestra.
+
 Páginas:
 - index.html      Portada con el puesto Fluente en 3D, las cuatro disciplinas,
                   Del boceto al objeto, trabajos (carrusel), principios y cierre.
@@ -32,7 +41,7 @@ Páginas:
 
 Archivos:
 - styles.css   Sistema completo: tokens, componentes y responsive.
-- script.js    Tema papel/tinta, menú, órbitas, proceso, carrusel, filtros, visor
+- script.js    Pantalla de carga, tema papel/tinta, menú, órbitas, proceso, carrusel, filtros, visor
                de publicaciones y formulario.
 - objeto.js    Visor 3D propio (WebGL, sin librerías). Si el navegador no tiene
                WebGL queda la imagen fija.
@@ -42,7 +51,7 @@ Archivos:
 - assets/img/producto/        Fotos, renders y bocetos de los proyectos.
 
 Para cambiar algo:
-- Al modificar styles.css, script.js u objeto.js, subir el número de "?v=9" en
+- Al modificar styles.css, script.js u objeto.js, subir el número de "?v=10" en
   los HTML para que nadie vea la versión vieja guardada en el navegador.
 - package.json y package-lock.json quedaron de la V7 y se pueden borrar.
 

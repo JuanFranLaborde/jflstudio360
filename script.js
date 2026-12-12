@@ -34,6 +34,103 @@
   onScroll(); syncMeta();
 
   /* ---------------------------------------------------------------- */
+  /* Pantalla de carga                                                */
+  /* La órbita se dibuja con el avance real (tipografías, imágenes y  */
+  /* objeto 3D). Al cerrarse, el logo viaja al header y la órbita se  */
+  /* abre hasta rodear el producto de la portada.                     */
+  /* La clase .carga-on la pone el <head>: solo al entrar al sitio o  */
+  /* recargar, nunca al pasar de una página a otra.                   */
+  /* ---------------------------------------------------------------- */
+  const carga = document.querySelector('[data-carga]');
+  if (carga && root.classList.contains('carga-on')) {
+    const MIN = 1200, MAX = 5500, SALIDA = 1450, N = 120, INICIO = 40; // ms, ms, ms, puntos, grados
+    const logo = carga.querySelector('.carga-logo');
+    const [atras, frente] = carga.querySelectorAll('.carga-orbita path');
+    const punto = carga.querySelector('.carga-orbita circle');
+    const marca = document.querySelector('.marca svg');
+    const objeto = document.querySelector('[data-portada] [data-objeto]');
+    const tau = Math.PI * 2;
+    const lim = (v) => Math.max(0, Math.min(1, v));
+    const mix = (a, b, e) => a + (b - a) * e;
+
+    /* Geometría de la carga: órbita centrada y logo adentro */
+    const medir = () => {
+      const w = carga.clientWidth, h = carga.clientHeight, rx = Math.min(w * 0.4, h * 0.42, 280), ry = rx * 0.47, g = -13 * Math.PI / 180;
+      const pts = Array.from({ length: N }, (_, i) => { const a = (i / N) * tau, x = rx * Math.cos(a), y = ry * Math.sin(a); return [w / 2 + x * Math.cos(g) - y * Math.sin(g), h / 2 + x * Math.sin(g) + y * Math.cos(g)]; });
+      logo.style.width = `${rx * 0.9}px`;
+      return { w, h, pts, trazo: 2, punto: 5.5 };
+    };
+    let A = medir();
+
+    /* Dibuja el arco desde INICIO, en dos mitades: la de atrás queda debajo del logo */
+    const en = (pts, u) => { const k = ((u % 1) + 1) % 1 * N, i = Math.floor(k) % N, j = (i + 1) % N, f = k - Math.floor(k); return [mix(pts[i][0], pts[j][0], f), mix(pts[i][1], pts[j][1], f)]; };
+    const trazar = (pts, p, trazo, r) => {
+      const d = ['', '']; let antes = -1; const pasos = Math.max(2, Math.ceil(N * p));
+      for (let i = 0; i <= pasos; i++) {
+        const u = INICIO / 360 + (p * i) / pasos, q = en(pts, u), lado = (((u % 1) + 1) % 1) < 0.5 ? 1 : 0, xy = `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+        if (lado !== antes && antes >= 0) d[antes] += `L${xy}`;
+        d[lado] += (lado === antes ? 'L' : 'M') + xy; antes = lado;
+      }
+      atras.setAttribute('d', d[0]); frente.setAttribute('d', d[1]);
+      [atras, frente].forEach((el) => el.setAttribute('stroke-width', trazo.toFixed(2)));
+      const c = en(pts, INICIO / 360 + p); punto.setAttribute('cx', c[0].toFixed(1)); punto.setAttribute('cy', c[1].toFixed(1)); punto.setAttribute('r', r.toFixed(2));
+    };
+
+    /* Avance real */
+    const tareas = [
+      document.fonts ? document.fonts.ready : null,
+      new Promise((ok) => (document.readyState === 'complete' ? ok() : window.addEventListener('load', ok, { once: true }))),
+      objeto && new Promise((ok) => (objeto.dataset.estado === 'listo' ? ok() : objeto.addEventListener('objeto:listo', ok, { once: true }))),
+    ].filter(Boolean);
+    let hechas = 0; tareas.forEach((x) => x.then(() => { hechas += 1; }));
+
+    let t0 = 0, antes = 0, visto = 0, sale = 0, B = null, vuelo = null;
+    const cerrar = () => {
+      root.classList.remove('carga-on', 'carga-sale', 'carga-interna'); objeto?.objeto3d?.verOrbita(1);
+      window.removeEventListener('resize', remedir); syncMeta();
+    };
+    const remedir = () => { if (!sale) A = medir(); else cerrar(); };
+    const salir = (t) => {
+      sale = t;
+      const l = logo.getBoundingClientRect(), m = marca.getBoundingClientRect();
+      vuelo = { x: m.left - l.left, y: m.top - l.top, s: m.width / l.width };
+      if (objeto && window.scrollY < 80) { B = objeto.objeto3d?.orbita(N) || null; if (B) objeto.objeto3d.verOrbita(0); }
+      if (!B) B = { pts: A.pts.map(([x, y]) => [A.w / 2 + (x - A.w / 2) * 3.4, A.h / 2 + (y - A.h / 2) * 3.4]), trazo: 2, punto: 5.5, suelta: true };
+      logo.style.color = getComputedStyle(marca).color;
+      root.classList.toggle('carga-interna', !!B.suelta); // el fondo espera a que llegue el logo
+      root.classList.add('carga-sale');
+    };
+    const cuadro = (t) => {
+      if (!root.classList.contains('carga-on')) return cerrar();
+      if (!t0) { t0 = t; antes = t; }
+      const dt = Math.min(t - antes, 50); antes = t;
+      if (!sale) {
+        const reloj = lim((t - t0) / MIN), listo = hechas === tareas.length || t - t0 > MAX;
+        const meta = listo ? reloj : Math.min(reloj, 0.12 + 0.8 * (hechas / tareas.length) + 0.06 * lim((t - t0) / MAX));
+        visto = Math.max(visto, mix(visto, meta, 1 - Math.pow(0.0015, dt / 1000)));
+        if (listo && reloj === 1 && visto > 0.985) visto = 1;
+        trazar(A.pts, Math.max(visto, 0.004), A.trazo, A.punto);
+        if (visto === 1) salir(t);
+      } else {
+        const k = lim((t - sale) / SALIDA);
+        const o = lim((k - 0.06) / 0.94), e = 1 - Math.pow(1 - o, 4);                                   // la órbita se abre
+        const v = lim((k - 0.03) / 0.45), f = v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; // el logo viaja
+        trazar(A.pts.map((a, i) => [mix(a[0], B.pts[i][0], e), mix(a[1], B.pts[i][1], e)]), 1, mix(A.trazo, B.trazo, e), mix(A.punto, B.punto, e));
+        const cruce = lim((k - 0.62) / 0.3);
+        carga.style.setProperty('--orbita-o', B.suelta ? 1 - lim(o / 0.5) : 1 - cruce);
+        if (!B.suelta) objeto.objeto3d.verOrbita(cruce);
+        logo.style.transform = `translate(${mix(0, vuelo.x, f).toFixed(2)}px,${mix(0, vuelo.y, f).toFixed(2)}px) scale(${mix(1, vuelo.s, f).toFixed(4)})`;
+        if (k === 1) return cerrar();
+      }
+      requestAnimationFrame(cuadro);
+    };
+    window.addEventListener('resize', remedir);
+    carga.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+    themeMeta?.setAttribute('content', '#151338');
+    requestAnimationFrame(cuadro);
+  }
+
+  /* ---------------------------------------------------------------- */
   /* Menú mobile                                                      */
   /* ---------------------------------------------------------------- */
   const menuBtn = document.querySelector('[data-menu]');
