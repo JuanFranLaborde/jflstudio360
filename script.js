@@ -1,54 +1,51 @@
 /* =====================================================================
-   JFL Studio 360 — V8 · Interacción
-   Sin dependencias. Movimiento sutil, al servicio de la lectura.
+   JFL Studio 360 — V9 · Órbita · Interacción
+   Sin dependencias. El objeto 3D vive en objeto.js.
    ===================================================================== */
 (() => {
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------------------------------------------------------- */
-  /* Intro (solo primera visita de la sesión)                         */
-  /* ---------------------------------------------------------------- */
-  if (root.classList.contains('intro-on')) {
-    try { sessionStorage.setItem('jfl-intro', '1'); } catch (e) {}
-    const endIntro = () => root.classList.remove('intro-on');
-    document.querySelector('.intro')?.addEventListener('animationend', (e) => {
-      if (e.animationName === 'introOut') endIntro();
-    });
-    setTimeout(endIntro, 2600); // red de seguridad
-  }
-
-  /* ---------------------------------------------------------------- */
   /* Tema: papel (claro) / tinta (oscuro)                             */
   /* ---------------------------------------------------------------- */
+  const header = document.querySelector('.site-header');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const syncThemeMeta = () => {
-    themeMeta?.setAttribute('content', root.dataset.theme === 'dark' ? '#151338' : '#FBF3E3');
+  const syncMeta = () => themeMeta?.setAttribute('content', root.dataset.theme === 'dark' || header?.classList.contains('sf-tinta') ? '#151338' : '#FBF3E3');
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('jfl-theme', next); } catch (e) {}
+    syncMeta();
+  }));
+
+  /* ---------------------------------------------------------------- */
+  /* Header: filete al hacer scroll y fondo tinta sobre la portada    */
+  /* ---------------------------------------------------------------- */
+  const portada = document.querySelector('[data-portada]');
+  const onScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (portada && header) {
+      const over = portada.getBoundingClientRect().bottom > header.offsetHeight;
+      if (over !== header.classList.contains('sf-tinta')) { header.classList.toggle('sf-tinta', over); syncMeta(); }
+    }
   };
-  syncThemeMeta();
-  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('jfl-theme', next); } catch (e) {}
-      syncThemeMeta();
-    });
-  });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); syncMeta();
 
   /* ---------------------------------------------------------------- */
   /* Menú mobile                                                      */
   /* ---------------------------------------------------------------- */
   const menuBtn = document.querySelector('[data-menu]');
   const nav = document.getElementById('site-nav');
-  // Lo que queda detrás del menú abierto no debe recibir foco ni toques
-  const behindMenu = [document.querySelector('main'), document.querySelector('.closing'), document.querySelector('.skip')].filter(Boolean);
+  const behind = [...document.querySelectorAll('main, .cierre, .pie, .skip')]; // lo de atrás no recibe foco ni toques
   const setMenu = (open) => {
-    if (!nav) return;
-    menuBtn?.setAttribute('aria-expanded', String(open));
-    if (menuBtn) menuBtn.textContent = open ? 'Cerrar' : 'Menú';
+    if (!nav || !menuBtn) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'Cerrar' : 'Menú';
     nav.classList.toggle('is-open', open);
     root.classList.toggle('menu-open', open);
-    behindMenu.forEach((el) => { el.inert = open; });
+    behind.forEach((el) => { el.inert = open; });
     if (open) nav.querySelector('a')?.focus({ preventScroll: true });
   };
   menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
@@ -56,75 +53,37 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
   });
-  window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
   /* ---------------------------------------------------------------- */
-  /* Header: filete inferior al hacer scroll                          */
+  /* La órbita se dibuja una vez, cuando la escena entra en pantalla  */
   /* ---------------------------------------------------------------- */
-  const header = document.querySelector('.site-header');
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------------------------------------------------------------- */
-  /* Aparición al scroll                                              */
-  /* ---------------------------------------------------------------- */
-  const revealEls = document.querySelectorAll('[data-reveal]');
-  // Escalonado: filas, etapas y cambios dentro de su lista
-  revealEls.forEach((el) => {
-    el.querySelectorAll(':scope .row, :scope .change, :scope .stage').forEach((child, i) => child.style.setProperty('--i', i));
-  });
-  // Escalonado entre hermanos de una misma grilla
-  document.querySelectorAll('.certs, .swatches, .specimens, .cases, .hero-copy, .profiles').forEach((grid) => {
-    [...grid.children].filter((c) => c.hasAttribute('data-reveal')).forEach((c, i) => c.style.setProperty('--i', i % 4));
-  });
-
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-in'));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.01 });
-    revealEls.forEach((el) => io.observe(el));
+  const scenes = document.querySelectorAll('[data-vista]');
+  if (reduced || !('IntersectionObserver' in window)) scenes.forEach((s) => s.classList.add('en-vista'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('en-vista'); io.unobserve(e.target); } }), { threshold: 0.3 });
+    scenes.forEach((s) => io.observe(s));
   }
 
   /* ---------------------------------------------------------------- */
-  /* Números                                                          */
+  /* Proceso: cada etapa avanza 60° en el dial                        */
   /* ---------------------------------------------------------------- */
-  const counters = document.querySelectorAll('[data-count]');
-  const runCounter = (el) => {
-    const target = parseInt(el.dataset.count, 10) || 0;
-    const suffix = el.dataset.suffix || '';
-    const pad = target < 10 ? 2 : 0;
-    const fmt = (n) => String(n).padStart(pad, '0') + suffix;
-    if (reduced) { el.textContent = fmt(target); return; }
-    const start = performance.now();
-    const dur = 1300;
-    const tick = (now) => {
-      const p = Math.min((now - start) / dur, 1);
-      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(tick);
+  document.querySelectorAll('[data-proceso]').forEach((p) => {
+    const dial = p.querySelector('.dial');
+    const num = p.querySelector('[data-grados]');
+    const steps = [...p.querySelectorAll('[data-etapa]')];
+    const go = (n) => {
+      dial.style.setProperty('--avance', n / steps.length);
+      num.textContent = `${n * 60}°`;
+      steps.forEach((s, i) => (i === n - 1 ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current')));
     };
-    requestAnimationFrame(tick);
-  };
-  counters.forEach((el) => {
-    const t = parseInt(el.dataset.count, 10) || 0;
-    el.textContent = String(t).padStart(t < 10 ? 2 : 0, '0') + (el.dataset.suffix || '');
+    steps.forEach((s, i) => {
+      s.addEventListener('click', () => go(i + 1));
+      s.addEventListener('focus', () => go(i + 1));
+      s.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') go(i + 1); });
+    });
+    go(steps.length);
   });
-  if ('IntersectionObserver' in window) {
-    const cio = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        cio.unobserve(entry.target);
-        runCounter(entry.target);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach((el) => cio.observe(el));
-  }
 
   /* ---------------------------------------------------------------- */
   /* Carrusel de trabajos (scroll-snap nativo)                        */
@@ -149,7 +108,7 @@
     const indexAt = (x) => (x >= maxScroll() - 2 ? last : nearestTo(x));
 
     const render = () => {
-      if (current) current.textContent = String(index + 1).padStart(2, '0');
+      if (current) current.textContent = String(index + 1);
       if (prev) prev.disabled = pos <= 2;
       if (next) next.disabled = pos >= maxScroll() - 2;
     };
@@ -195,38 +154,25 @@
   /* ---------------------------------------------------------------- */
   /* Filtros de trabajos                                              */
   /* ---------------------------------------------------------------- */
-  const cases = [...document.querySelectorAll('[data-cases] .case')];
+  const cases = [...document.querySelectorAll('[data-cases] .caso')];
   const filterBtns = [...document.querySelectorAll('[data-filter]')];
   if (cases.length && filterBtns.length) {
     const shown = document.querySelector('[data-shown]');
-    const empty = document.querySelector('[data-empty]');
     const matches = (c, key) => key === 'all' || (c.dataset.cat || '').split(/\s+/).includes(key);
-
-    filterBtns.forEach((btn) => {
-      const n = cases.filter((c) => matches(c, btn.dataset.filter)).length;
-      const sup = btn.querySelector('sup');
-      if (sup) sup.textContent = String(n).padStart(2, '0');
-    });
-
-    const apply = (key, updateUrl) => {
+    filterBtns.forEach((b) => { const s = b.querySelector('sup'); if (s) s.textContent = cases.filter((c) => matches(c, b.dataset.filter)).length; });
+    const apply = (key, fromUser) => {
       if (!filterBtns.some((b) => b.dataset.filter === key)) key = 'all';
-      let count = 0;
-      cases.forEach((c) => {
-        const on = matches(c, key);
-        c.hidden = !on;
-        if (on) { count++; c.classList.add('is-in'); }
-      });
+      let n = 0;
+      cases.forEach((c) => { const on = matches(c, key); c.hidden = !on; if (on) n++; });
       filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
-      if (shown) shown.textContent = String(count).padStart(2, '0');
-      if (empty) empty.hidden = count > 0;
-      if (updateUrl) {
-        const url = new URL(window.location.href);
-        if (key === 'all') url.searchParams.delete('f'); else url.searchParams.set('f', key);
-        url.hash = '';
-        history.replaceState(null, '', url);
-      }
+      if (!fromUser) return;
+      if (shown) shown.textContent = `${n} proyectos`;
+      const url = new URL(window.location.href);
+      if (key === 'all') url.searchParams.delete('f'); else url.searchParams.set('f', key);
+      url.hash = '';
+      history.replaceState(null, '', url);
     };
-    filterBtns.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.filter, true)));
+    filterBtns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter, true)));
     const initial = new URLSearchParams(window.location.search).get('f');
     if (initial) apply(initial, false);
   }
@@ -241,7 +187,6 @@
     const count = lb.querySelector('[data-lb-count]');
     const caption = lb.querySelector('[data-lb-caption]');
     const stage = lb.querySelector('[data-lb-stage]');
-    const pad = (n) => String(n).padStart(2, '0');
     let seq = [];
     let at = 0;
     let opener = null;
@@ -251,8 +196,8 @@
       const s = seq[at];
       img.src = s.src;
       img.alt = `${s.title}: imagen ${s.n} de ${s.total}, @${s.handle}`;
-      title.textContent = `@${s.handle} · ${s.kind}`;
-      count.textContent = `${pad(s.n)} / ${pad(s.total)}`;
+      title.textContent = `@${s.handle}, ${s.kind.toLowerCase()}`;
+      count.textContent = `${s.n} de ${s.total}`;
       caption.textContent = s.title;
       const upcoming = seq[(at + 1) % seq.length];
       if (upcoming) new Image().src = upcoming.src; // precarga la siguiente
@@ -314,23 +259,18 @@
     const type = String(data.get('type') || 'Sin definir');
     const message = String(data.get('message') || '').trim();
     const subject = `Consulta JFL Studio 360 — ${type}`;
-    const body = `Hola JFL Studio 360,\n\n${message}\n\n—\nNombre: ${name}\nEmail: ${email}\nNecesito: ${type}`;
+    const body = `Hola JFL Studio 360,\n\n${message}\n\n—\nNombre: ${name}\nEmail: ${email}\nNecesita: ${type}`;
     const status = form.querySelector('[data-form-status]');
     if (status) status.textContent = 'Abriendo tu correo con el mensaje listo…';
     window.location.href = `mailto:jflstudio360@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
   /* ---------------------------------------------------------------- */
-  /* Año del footer                                                   */
+  /* Año del pie y protección básica de imágenes                      */
   /* ---------------------------------------------------------------- */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
-
-  /* ---------------------------------------------------------------- */
-  /* Protección básica de imágenes (disuade descargas casuales)       */
-  /* ---------------------------------------------------------------- */
-  const protectedSel = '.frame, .photo, .palette-logo, .ig-tile, .lb-stage';
-  document.querySelectorAll('img').forEach((img) => img.setAttribute('draggable', 'false'));
-  ['contextmenu', 'dragstart'].forEach((evt) => {
-    document.addEventListener(evt, (e) => { if (e.target.closest?.(protectedSel)) e.preventDefault(); });
-  });
+  document.querySelectorAll('main img').forEach((img) => img.setAttribute('draggable', 'false'));
+  ['contextmenu', 'dragstart'].forEach((evt) => document.addEventListener(evt, (e) => {
+    if (e.target.closest?.('.marco, .foto, .paso-img, .ig-tile, .lb-stage')) e.preventDefault();
+  }));
 })();

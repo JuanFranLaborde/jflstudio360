@@ -3,236 +3,221 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JFL Studio 360 | Estudio de diseño integral</title>
-  <meta name="description" content="JFL Studio 360 es un estudio de diseño integral: identidad, producto y 3D, web con código e IA, y contenido con pauta. Hacemos crecer tu marca." />
+  <title>JFL Studio 360 | Identidad, producto, web y contenido</title>
+  <meta name="description" content="Estudio de diseño integral en Argentina: branding, diseño industrial y desarrollo de producto, sitios web y contenido con un mismo criterio." />
   <meta name="theme-color" content="#FBF3E3" />
-  <link rel="icon" href="assets/favicon.png" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon.png" sizes="96x96" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="JFL Studio 360 | Estudio de diseño integral" />
-  <meta property="og:description" content="JFL Studio 360 es un estudio de diseño integral: identidad, producto y 3D, web con código e IA, y contenido con pauta. Hacemos crecer tu marca." />
-  <meta property="og:image" content="assets/img/jfl-full.png" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="JFL Studio 360" />
+  <meta property="og:url" content="https://jflstudio360arg.vercel.app/" />
+  <meta property="og:title" content="JFL Studio 360 | Identidad, producto, web y contenido" />
+  <meta property="og:description" content="Estudio de diseño integral en Argentina: branding, diseño industrial y desarrollo de producto, sitios web y contenido con un mismo criterio." />
+  <meta property="og:image" content="https://jflstudio360arg.vercel.app/assets/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" />
-  <link rel="stylesheet" href="styles.css" />
-  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('jfl-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}try{if(!sessionStorage.getItem('jfl-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro-on');}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=EB+Garamond:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('jfl-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="intro" aria-hidden="true">
-    <div class="intro-inner">
-      <p class="intro-sig">JFL Studio 360<span class="dot">.</span></p>
-      <span class="intro-line"></span>
-      <p class="label intro-label">Estudio de diseño integral</p>
-    </div>
-  </div>
-
-  <header class="site-header" id="top">
+  <header class="site-header sf-tinta" id="top" data-sobre-tinta>
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="JFL Studio 360 — Inicio"><img src="assets/img/jfl-mark.png" alt="JFL Studio 360" width="944" height="515" /></a>
+      <a class="marca" href="index.html" aria-label="JFL Studio 360, inicio"><svg viewBox="0 0 1449 777" role="img" aria-label="JFL Studio 360"><path fill="#E8614A" d="M352 0H489V415.5C473.9 515.2 464.2 614.1 402 694.5C352.4 753.3 281.6 767.5 209.5 775C134.9 779.6 63 774.1 1.5 745L39.5 593C84.9 607.3 137.6 618.5 188.5 610C259.9 594.1 276.4 524 288 462.5Z"/><path fill="currentColor" d="M489 0H928V165H683V339H886V500H683V773H489ZM1009 0H1203V608H1448V773H1009Z"/></svg></a>
       <nav class="nav" id="site-nav" aria-label="Principal">
-        <a href="index.html" class="nav-home" aria-current="page"><span class="nav-num">01</span>Inicio</a>
-        <a href="servicios.html"><span class="nav-num">02</span>Servicios</a>
-        <a href="trabajos.html"><span class="nav-num">03</span>Trabajos</a>
-        <a href="estudio.html"><span class="nav-num">04</span>Estudio</a>
-        <a href="contacto.html"><span class="nav-num">05</span>Contacto</a>
+        <a href="index.html" class="nav-home" aria-current="page">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="producto.html">Producto</a>
+        <a href="trabajos.html">Trabajos</a>
+        <a href="estudio.html">Estudio</a>
+        <a href="contacto.html">Contacto</a>
         <div class="nav-extra">
-          <a class="btn btn--solid" href="contacto.html">Escribime <span class="arr" aria-hidden="true">→</span></a>
-          <div class="nav-extra-row">
-            <button class="theme-switch" type="button" data-theme-toggle aria-label="Cambiar entre tema papel y tinta"><span data-t="light">Papel</span><i>/</i><span data-t="dark">Tinta</span></button>
-            <a class="label" href="https://www.instagram.com/jfl.studio360" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="btn btn--lleno" href="contacto.html">Escribinos</a>
+          <div class="nav-extra-fila">
+            <button class="tema" type="button" data-theme-toggle aria-label="Cambiar entre fondo papel y fondo tinta"><span data-t="light">Papel</span><span aria-hidden="true">/</span><span data-t="dark">Tinta</span></button>
+            <a href="https://www.instagram.com/jfl.studio360" target="_blank" rel="noopener">Instagram</a>
           </div>
         </div>
       </nav>
       <div class="header-tools">
-        <button class="theme-switch" type="button" data-theme-toggle aria-label="Cambiar entre tema papel y tinta"><span data-t="light">Papel</span><i>/</i><span data-t="dark">Tinta</span></button>
-        <a class="btn btn--sm" href="contacto.html">Escribime</a>
+        <button class="tema" type="button" data-theme-toggle aria-label="Cambiar entre fondo papel y fondo tinta"><span data-t="light">Papel</span><span aria-hidden="true">/</span><span data-t="dark">Tinta</span></button>
+        <a class="btn btn--chico" href="contacto.html">Escribinos</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menú</button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Portada -->
-    <section class="sf-crema hero" aria-labelledby="hero-title">
-      <div class="wrap">
-        <div class="topline"><span class="label">Estudio de diseño integral</span><span class="label num">2026</span></div>
-        <h1 class="duo duo--xl hero-title" id="hero-title" data-reveal><span class="duo-a">Hacemos crecer</span><span class="duo-b">tu marca<span class="dot">.</span></span></h1>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="caps" data-reveal>Identidad, producto, web y contenido con una misma mirada.</p>
-            <p class="body" data-reveal>JFL Studio 360 es un estudio de diseño integral: estrategia, sistema y aplicaciones bajo el mismo criterio, para que tu marca se vea igual de bien en un envase, una web o un reel.</p>
-            <div class="actions" data-reveal>
-              <a class="btn btn--solid" href="trabajos.html">Ver trabajos <span class="arr" aria-hidden="true">→</span></a>
-              <a class="btn" href="contacto.html">Escribime</a>
-            </div>
+    <section class="portada sf-tinta" data-portada aria-labelledby="t1">
+      <p class="portada-num mono" aria-hidden="true"><b data-angulo-de="portada-objeto"><span>3</span><span>6</span><span>0</span></b>°</p>
+      <div class="objeto" id="portada-objeto" data-objeto="assets/3d/fluente.bin" data-angulo="-62">
+        <img class="objeto-fija" src="assets/img/producto/fluente-orbita.webp" alt="Puesto de hidratación Fluente, diseñado por el estudio, rodeado por una órbita" width="1054" height="542" fetchpriority="high" />
+      </div>
+      <div class="wrap portada-pie">
+        <div class="portada-texto">
+          <h1 class="voz voz--xl" id="t1">Mirá tu marca <i>desde todos los ángulos.</i></h1>
+          <p class="bajada">Somos un estudio de diseño integral: identidad, producto, web y contenido pensados con un mismo criterio.</p>
+          <div class="acciones">
+            <a class="btn btn--lleno" href="contacto.html">Escribinos</a>
+            <a class="btn" href="trabajos.html">Ver trabajos</a>
           </div>
-          <figure class="photo hero-photo" data-reveal><img src="assets/img/foto-estudio.webp" alt="Escritorio de trabajo del estudio, en blanco y negro" width="600" height="680" fetchpriority="high" /></figure>
         </div>
-        <div class="hero-foot">
-          <p class="signature">JFL Studio 360.</p>
-          <a class="arr-down" href="#que-hacemos" aria-label="Bajar a Qué hacemos">↓</a>
+        <div class="mando" data-mando="portada-objeto">
+          <p class="mando-leyenda"><b>Puesto de hidratación Fluente.</b> <span class="mando-ayuda">Diseño industrial del estudio: arrastralo para girarlo.</span></p>
+          <input class="giro" type="range" min="0" max="359" value="0" data-angulo-control aria-label="Girar el objeto" />
+          <div class="conmutador" role="group" aria-label="Forma de ver el objeto"><button type="button" data-modo="volumen" aria-pressed="true">Volumen</button><button type="button" data-modo="plano" aria-pressed="false">Plano</button></div>
         </div>
       </div>
     </section>
 
-    <!-- 01 · Qué hacemos -->
-    <section class="sf-papel section" id="que-hacemos" aria-labelledby="qh-title">
-      <div class="wrap">
-        <div class="topline"><span class="label">Qué hacemos</span><span class="label num">01 / 04</span></div>
-        <div class="head">
-          <h2 class="duo" id="qh-title" data-reveal><span class="duo-a">Qué</span><span class="duo-b">hacemos</span></h2>
-          <div class="head-side" data-reveal>
-            <p class="body">Un estudio, cuatro disciplinas. Todo bajo el mismo criterio.</p>
-            <a class="link" href="servicios.html">Ver servicios <span class="arr" aria-hidden="true">→</span></a>
-          </div>
+    <section aria-labelledby="t2">
+      <div class="sf-papel disciplinas-cabeza">
+        <div class="wrap cabeza" style="margin-block:0">
+          <h2 class="voz voz--xl" id="t2">Cuatro disciplinas, <i>un solo criterio.</i></h2>
+          <p class="bajada">No hace falta hacer todo junto. Contanos en qué punto está tu marca y te decimos por dónde conviene empezar.</p>
         </div>
-        <ol class="rows" data-reveal>
-          <li><a class="row" href="servicios.html#identidad"><span class="row-num">01</span><div><h3 class="row-title">Diseño e identidad</h3><p class="row-text">Logotipo, paleta, tipografías y sistema gráfico.</p></div><span class="row-arr" aria-hidden="true">→</span></a></li>
-          <li><a class="row" href="servicios.html#producto"><span class="row-num">02</span><div><h3 class="row-title">Producto y 3D</h3><p class="row-text">Concepto, renders, modelado y planos técnicos.</p></div><span class="row-arr" aria-hidden="true">→</span></a></li>
-          <li><a class="row" href="servicios.html#web"><span class="row-num">03</span><div><h3 class="row-title">Web, código e IA</h3><p class="row-text">Landing pages, sitios completos y herramientas.</p></div><span class="row-arr" aria-hidden="true">→</span></a></li>
-          <li><a class="row" href="servicios.html#contenido"><span class="row-num">04</span><div><h3 class="row-title">Contenido y pauta</h3><p class="row-text">Publicaciones, reels, Meta Ads y Google Ads.</p></div><span class="row-arr" aria-hidden="true">→</span></a></li>
+      </div>
+      <div class="placas">
+        <article class="placa sf-crema">
+          <div class="escena" data-vista style="--mf:25.4cqw;--my:7%;--iw:52%;--iy:59.7%;--ow:72%;--ox:65.5%;--oy:76.6%;--or:-9deg"><span class="mono" aria-hidden="true">Identidad</span><svg class="orb orb--atras" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M-500 0A500 150 0 0 1 500 0"/></svg><img class="desde-borde funde" src="assets/img/orbita/mano-lapiz.webp" alt="Mano dibujando la primera línea con un lápiz" width="880" height="1032" loading="lazy" /><svg class="orb orb--frente" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M500 0A500 150 0 0 1-500 0"/><circle cx="372" cy="100" r="10"/></svg></div>
+          <div class="placa-texto"><h3 class="voz voz--s">La base de todo.</h3><p>Estrategia, nombre, logotipo y un sistema visual que ordena cada pieza que sale con tu marca.</p><a class="link" href="servicios.html#identidad">Identidad</a></div>
+        </article>
+        <article class="placa sf-tinta">
+          <div class="escena" data-vista style="--mf:27.4cqw;--my:7%;--iw:72%;--ix:51%;--iy:64%;--ow:100%;--ox:51%;--oy:66%;--or:-10deg"><span class="mono" aria-hidden="true">Producto</span><svg class="orb orb--atras" viewBox="-500 -135 1000 270" aria-hidden="true"><path pathLength="1" d="M-500 0A500 135 0 0 1 500 0"/></svg><img src="assets/img/producto/marea-recorte.webp" alt="MAREA, refugio modular diseñado por el estudio" width="1300" height="940" loading="lazy" /><svg class="orb orb--frente" viewBox="-500 -135 1000 270" aria-hidden="true"><path pathLength="1" d="M500 0A500 135 0 0 1-500 0"/><circle cx="-383" cy="87" r="10"/></svg></div>
+          <div class="placa-texto"><h3 class="voz voz--s">Que se elija solo.</h3><p>Diseño industrial, packaging y modelado 3D: del primer boceto al plano listo para fabricar.</p><a class="link" href="producto.html">Producto</a></div>
+        </article>
+        <article class="placa sf-papel">
+          <div class="escena" data-vista style="--mf:50cqw;--my:6%;--iw:82%;--iy:58%;--ow:98%;--ox:54%;--oy:60%;--or:-13deg"><span class="mono" aria-hidden="true">Web</span><svg class="orb orb--atras" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M-500 0A500 150 0 0 1 500 0"/></svg><img class="desde-borde" src="assets/img/orbita/celular.webp" alt="Un celular con la web del estudio abierta" width="1200" height="1094" loading="lazy" /><svg class="orb orb--frente" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M500 0A500 150 0 0 1-500 0"/><circle cx="372" cy="100" r="10"/></svg></div>
+          <div class="placa-texto"><h3 class="voz voz--s">Abierta las 24 horas.</h3><p>Sitios a medida, rápidos y medibles, hechos con código e IA para que tu marca venda mientras dormís.</p><a class="link" href="servicios.html#web">Web</a></div>
+        </article>
+        <article class="placa sf-crema">
+          <div class="escena" data-vista style="--mf:24.4cqw;--my:7%;--iw:56%;--ix:49%;--iy:62%;--ow:96%;--oy:70%;--or:-10deg"><span class="mono" aria-hidden="true">Contenido</span><svg class="orb orb--atras" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M-500 0A500 150 0 0 1 500 0"/></svg><img src="assets/img/orbita/camara.webp" alt="Cámara de fuelle antigua" width="900" height="821" loading="lazy" /><svg class="orb orb--frente" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M500 0A500 150 0 0 1-500 0"/><circle cx="-383" cy="96" r="10"/></svg></div>
+          <div class="placa-texto"><h3 class="voz voz--s">Que te vean. Y te elijan.</h3><p>Fotos, reels y pauta con estrategia, para llegar a las personas correctas con el mensaje correcto.</p><a class="link" href="servicios.html#contenido">Contenido</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sf-tinta section" aria-labelledby="t3">
+      <div class="wrap">
+        <div class="cabeza">
+          <h2 class="voz voz--xl" id="t3">Del boceto <i>al objeto.</i></h2>
+          <div class="cabeza-lado"><p class="bajada">El diseño industrial es nuestra formación de base. Investigamos a quien lo va a usar, modelamos en 3D y dibujamos los planos para fabricarlo.</p><a class="link" href="producto.html">Ver los proyectos de producto</a></div>
+        </div>
+        <ol class="desarrollo">
+          <li class="paso"><div class="paso-img paso-img--papel"><img src="assets/img/producto/delta-bocetos.webp" alt="Hoja con bocetos de DELTA" width="1000" height="865" loading="lazy" /></div><div><b>Boceto</b><p>Variantes en papel antes de elegir una.</p></div></li>
+          <li class="paso"><div class="paso-img paso-img--papel"><img src="assets/img/producto/delta-volumen.webp" alt="Primeros volúmenes de DELTA" width="1000" height="393" loading="lazy" /></div><div><b>Volumen</b><p>Modelado 3D para probar forma y apoyo.</p></div></li>
+          <li class="paso"><div class="paso-img paso-img--plano"><span class="plano" role="img" aria-label="Plano de DELTA en vista superior, 300 mm por lado" style="--src:url(assets/planos/delta-superior.png);--ar:605/553"></span></div><div><b>Plano</b><p>Medidas y uniones para fabricar.</p></div></li>
+          <li class="paso"><div class="paso-img"><img src="assets/img/producto/delta-mochila.webp" alt="DELTA plegado, colgado de una mochila" width="1100" height="934" loading="lazy" /></div><div><b>Objeto</b><p>DELTA, un asiento que viaja en la mochila.</p></div></li>
         </ol>
       </div>
     </section>
 
-    <!-- 02 · Trabajos (carrusel) -->
-    <section class="sf-crema section" aria-labelledby="tr-title">
-      <div class="wrap">
-        <div class="topline"><span class="label">Trabajos seleccionados</span><span class="label num">02 / 04</span></div>
-        <div class="head">
-          <h2 class="duo" id="tr-title" data-reveal><span class="duo-a">Trabajos</span><span class="duo-b">en foco</span></h2>
-          <div class="head-side" data-reveal>
-            <p class="body">Identidad, producto, web y contenido: seis proyectos reales, cada uno con su criterio.</p>
-            <a class="link" href="trabajos.html">Ver todos los trabajos <span class="arr" aria-hidden="true">→</span></a>
-          </div>
-        </div>
+    <section class="sf-papel section" aria-labelledby="t4">
+      <div class="wrap cabeza">
+        <h2 class="voz voz--xl" id="t4">Trabajos <i>de marca y de producto.</i></h2>
+        <div class="cabeza-lado"><p class="bajada">Identidades, objetos, webs y contenido. Cada proyecto con la imagen completa y lo que resolvió.</p><a class="link" href="trabajos.html">Ver todos los trabajos</a></div>
       </div>
-      <div class="carousel" data-carousel data-reveal>
+      <div data-carousel>
         <div class="carousel-track" data-track tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Trabajos seleccionados">
-          <article class="piece" aria-label="1 de 6: 244 Motos">
-            <div class="piece-top"><span class="label">Identidad</span><span class="label num">01 / 06</span></div>
-            <figure class="frame frame--paper frame--logo"><img src="assets/img/portfolio-244-logo.webp" alt="Logo de 244 Motos" width="1200" height="800" loading="lazy" /></figure>
-            <h3 class="piece-title"><a href="trabajos.html#p-244"><b>244</b><span>Motos</span></a></h3>
-            <p class="piece-text">Identidad visual con estética deportiva y sistema gráfico para comunicación comercial.</p>
-            <div class="piece-foot"><span class="signature">JFL Studio 360.</span><span class="arr" aria-hidden="true">→</span></div>
+          <article class="pieza" aria-label="1 de 8: APEK">
+            <figure class="marco marco--papel marco--logo"><img src="assets/img/portfolio-apek.webp" alt="Logo de APEK" width="780" height="268" loading="lazy" /></figure>
+            <div><h3><a href="trabajos.html#p-apek">APEK</a></h3><p>Centro de formación y taller de motos</p></div>
           </article>
-          <article class="piece" aria-label="2 de 6: Logistic Point">
-            <div class="piece-top"><span class="label">Contenido</span><span class="label num">02 / 06</span></div>
-            <figure class="frame"><img src="assets/img/portfolio-logistic-system.webp" alt="Sistema visual de Logistic Point" width="1369" height="1149" loading="lazy" /></figure>
-            <h3 class="piece-title"><a href="trabajos.html#p-logistic"><b>Logistic</b><span>Point</span></a></h3>
-            <p class="piece-text">Dirección visual para redes y comunicación profesional de logística internacional.</p>
-            <div class="piece-foot"><span class="signature">JFL Studio 360.</span><span class="arr" aria-hidden="true">→</span></div>
+          <article class="pieza" aria-label="2 de 8: DELTA">
+            <figure class="marco marco--arriba"><img src="assets/img/producto/delta-uso-color.webp" alt="DELTA en uso frente a un lago" width="1362" height="1155" loading="lazy" /></figure>
+            <div><h3><a href="producto.html#delta">DELTA</a></h3><p>Asiento portátil para fotógrafos de naturaleza</p></div>
           </article>
-          <article class="piece" aria-label="3 de 6: Puesto de hidratación">
-            <div class="piece-top"><span class="label">Producto</span><span class="label num">03 / 06</span></div>
-            <figure class="frame"><img src="assets/img/portfolio-hidratacion-01.webp" alt="Render del puesto de hidratación" width="1448" height="1086" loading="lazy" /></figure>
-            <h3 class="piece-title"><a href="trabajos.html#p-hidratacion"><b>Puesto de</b><span>hidratación</span></a></h3>
-            <p class="piece-text">Estación circular para eventos, con estética aerodinámica y dispensadores integrados.</p>
-            <div class="piece-foot"><span class="signature">JFL Studio 360.</span><span class="arr" aria-hidden="true">→</span></div>
+          <article class="pieza" aria-label="3 de 8: Logistic Point">
+            <figure class="marco marco--oscuro"><img src="assets/img/ig/logistic/playa-01.webp" alt="Publicación de Logistic Point sobre su playa de maquinaria" width="960" height="1200" loading="lazy" /></figure>
+            <div><h3><a href="trabajos.html#p-logistic">Logistic Point</a></h3><p>Logística y comercio exterior</p></div>
           </article>
-          <article class="piece" aria-label="4 de 6: Lavin Laundry">
-            <div class="piece-top"><span class="label">Producto</span><span class="label num">04 / 06</span></div>
-            <figure class="frame frame--top"><img src="assets/img/portfolio-lavin-situacion.webp" alt="Sistema de producto LAVIN en uso" width="1536" height="1024" loading="lazy" /></figure>
-            <h3 class="piece-title"><a href="trabajos.html#p-lavin"><b>Lavin</b><span>Laundry</span></a></h3>
-            <p class="piece-text">Rediseño de carrito y evolución LAVIN Laundry como plataforma modular y escalable.</p>
-            <div class="piece-foot"><span class="signature">JFL Studio 360.</span><span class="arr" aria-hidden="true">→</span></div>
+          <article class="pieza" aria-label="4 de 8: MAREA">
+            <figure class="marco"><img src="assets/img/producto/marea-costa-color.webp" alt="MAREA armado en la costa al atardecer" width="1500" height="845" loading="lazy" /></figure>
+            <div><h3><a href="producto.html#marea">MAREA</a></h3><p>Refugio modular habitable</p></div>
           </article>
-          <article class="piece" aria-label="5 de 6: BigCode Studio">
-            <div class="piece-top"><span class="label">Web</span><span class="label num">05 / 06</span></div>
-            <figure class="frame frame--dark"><img src="assets/img/portfolio-bigcode-dark.webp" alt="Logo de BigCode Studio" width="683" height="1024" loading="lazy" /></figure>
-            <h3 class="piece-title"><a href="trabajos.html#p-bigcode"><b>BigCode</b><span>Studio</span></a></h3>
-            <p class="piece-text">Identidad para estudio digital con estética tecnológica y alto contraste.</p>
-            <div class="piece-foot"><span class="signature">JFL Studio 360.</span><span class="arr" aria-hidden="true">→</span></div>
+          <article class="pieza" aria-label="5 de 8: 244 Motos">
+            <figure class="marco marco--papel marco--logo"><img src="assets/img/portfolio-244-logo.webp" alt="Logo de 244 Motos" width="1200" height="800" loading="lazy" /></figure>
+            <div><h3><a href="trabajos.html#p-244">244 Motos</a></h3><p>Concesionaria</p></div>
           </article>
-          <article class="piece" aria-label="6 de 6: Apek Formación">
-            <div class="piece-top"><span class="label">Identidad</span><span class="label num">06 / 06</span></div>
-            <figure class="frame frame--apek frame--logo"><img src="assets/img/portfolio-apek.webp" alt="Logo de APEK Centro de Formación" width="780" height="268" loading="lazy" /></figure>
-            <h3 class="piece-title"><a href="trabajos.html#p-apek"><b>Apek</b><span>Formación</span></a></h3>
-            <p class="piece-text">Marca técnica con códigos automotrices e impronta institucional para capacitación.</p>
-            <div class="piece-foot"><span class="signature">JFL Studio 360.</span><span class="arr" aria-hidden="true">→</span></div>
+          <article class="pieza" aria-label="6 de 8: Fluente">
+            <figure class="marco"><img src="assets/img/portfolio-hidratacion-01.webp" alt="Puesto de hidratación Fluente" width="1448" height="1086" loading="lazy" /></figure>
+            <div><h3><a href="producto.html#fluente">Fluente</a></h3><p>Puesto de hidratación para circuitos</p></div>
+          </article>
+          <article class="pieza" aria-label="7 de 8: BigCode">
+            <figure class="marco marco--oscuro"><img src="assets/img/portfolio-bigcode-dark.webp" alt="Logo de BigCode Studio" width="683" height="1024" loading="lazy" /></figure>
+            <div><h3><a href="trabajos.html#p-bigcode">BigCode</a></h3><p>Estudio digital</p></div>
+          </article>
+          <article class="pieza" aria-label="8 de 8: LAVIN">
+            <figure class="marco marco--arriba"><img src="assets/img/portfolio-lavin-situacion.webp" alt="LAVIN Laundry en un lavadero" width="1536" height="1024" loading="lazy" /></figure>
+            <div><h3><a href="producto.html#lavin">LAVIN</a></h3><p>Carrito modular</p></div>
           </article>
         </div>
         <div class="wrap carousel-bar">
-          <p class="carousel-count"><b data-current>01</b> / 06</p>
-          <div class="carousel-arrows">
-            <button class="arrow-btn" type="button" data-prev aria-label="Trabajo anterior">←</button>
-            <button class="arrow-btn" type="button" data-next aria-label="Trabajo siguiente">→</button>
-          </div>
+          <p class="carousel-count"><b data-current>1</b> de 8</p>
+          <div class="flechas"><button class="flecha" type="button" data-prev aria-label="Trabajo anterior">←</button><button class="flecha" type="button" data-next aria-label="Trabajo siguiente">→</button></div>
         </div>
       </div>
     </section>
 
-    <!-- 03 · Cómo pensamos -->
-    <section class="sf-papel section" aria-labelledby="cp-title">
-      <div class="wrap">
-        <div class="topline"><span class="label">Cómo pensamos</span><span class="label num">03 / 04</span></div>
-        <div class="head">
-          <h2 class="duo" id="cp-title" data-reveal><span class="duo-a">Cómo</span><span class="duo-b">pensamos</span></h2>
-          <div class="head-side" data-reveal>
-            <p class="body">Tres ideas que ordenan cada proyecto, del primer boceto a la entrega.</p>
-            <a class="link" href="estudio.html">Conocer el estudio <span class="arr" aria-hidden="true">→</span></a>
-          </div>
+    <section class="criterio sf-tinta" aria-labelledby="t5">
+      <div class="wrap criterio-grid">
+        <div class="criterio-texto">
+          <h2 class="voz voz--xl" id="t5">Un mismo <i class="en">criterio,</i> en cada pieza.</h2>
+          <ul class="principios">
+            <li><b>Estrategia</b><span>antes que estética.</span></li>
+            <li><b>Sistema</b><span>antes que piezas sueltas.</span></li>
+            <li><b>Coherencia</b><span>antes que tendencia.</span></li>
+          </ul>
         </div>
-        <ol class="rows" data-reveal>
-          <li class="row row--serif"><span class="row-num">01</span><div><h3 class="row-title">Primero la estrategia, después la estética.</h3><p class="row-text">Sabemos qué comunicar antes de decidir cómo se ve.</p></div><span></span></li>
-          <li class="row row--serif"><span class="row-num">02</span><div><h3 class="row-title">Un sistema vale más que una pieza.</h3><p class="row-text">Diseñamos reglas que funcionan en cada aplicación.</p></div><span></span></li>
-          <li class="row row--serif"><span class="row-num">03</span><div><h3 class="row-title">Cada decisión tiene una razón.</h3><p class="row-text">Criterio técnico en el color, la tipografía y el detalle.</p></div><span></span></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 04 · Manifiesto -->
-    <section class="sf-crema section" aria-label="Manifiesto">
-      <div class="wrap manifesto">
-        <div class="topline"><span class="label">Manifiesto</span><span class="label num">04 / 04</span></div>
-        <blockquote data-reveal><p>Una marca sin estrategia es solo un logo lindo<span class="dot">.</span></p></blockquote>
-        <p class="signature" data-reveal>JFL Studio 360.</p>
+        <div class="escena" data-vista><svg class="orb orb--atras" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M-500 0A500 150 0 0 1 500 0"/></svg><img src="assets/img/orbita/busto.webp" alt="Busto clásico de mármol" width="900" height="1559" loading="lazy" /><svg class="orb orb--frente" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M500 0A500 150 0 0 1-500 0"/><circle cx="-383" cy="96" r="10"/></svg></div>
       </div>
     </section>
   </main>
 
-  <div class="sf-tinta closing">
-    <span class="halo" aria-hidden="true"></span>
-    <section class="closing-cta wrap" aria-labelledby="cta-title">
-      <div class="topline" style="width:100%"><span class="label">Próximo proyecto</span><span class="label">@jfl.studio360</span></div>
-      <h2 class="duo duo--xl" id="cta-title" data-reveal><span class="duo-a">Hablemos</span><span class="duo-b">de tu marca</span></h2>
-      <p class="lead" data-reveal>Empezar es simple: me escribís, charlamos y te paso una propuesta por escrito.</p>
-      <div class="actions" data-reveal>
-        <a class="btn btn--solid" href="contacto.html">Escribime <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn" href="servicios.html">Ver servicios</a>
-      </div>
-    </section>
-    <footer class="footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <p class="signature">JFL Studio 360<span class="dot">.</span></p>
-            <p class="body">Estudio de diseño integral. Identidad, producto, web y contenido con una misma mirada.</p>
-          </div>
-          <nav class="footer-col" aria-label="Páginas">
-            <p class="label">Páginas</p>
-            <a href="index.html">Inicio</a>
-            <a href="servicios.html">Servicios</a>
-            <a href="trabajos.html">Trabajos</a>
-            <a href="estudio.html">Estudio</a>
-            <a href="contacto.html">Contacto</a>
-          </nav>
-          <div class="footer-col">
-            <p class="label">Contacto</p>
-            <a href="mailto:jflstudio360@gmail.com">jflstudio360@gmail.com</a>
-            <a href="https://www.instagram.com/jfl.studio360" target="_blank" rel="noopener">Instagram · @jfl.studio360</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p class="label">© <span data-year>2026</span> JFL Studio 360</p>
-          <a class="label to-top" href="#top">Volver arriba ↑</a>
+  <section class="cierre sf-crema" aria-labelledby="cierre-t">
+    <div class="wrap cierre-grid">
+      <div class="cierre-texto">
+        <h2 class="voz voz--xl" id="cierre-t">Tu marca, <i>el próximo proyecto.</i></h2>
+        <p class="bajada">Nos escribís, charlamos y te mandamos una propuesta por escrito, con alcance, plazos e inversión.</p>
+        <div class="acciones">
+          <a class="btn btn--lleno" href="contacto.html">Escribinos</a>
+          <a class="btn" href="servicios.html">Ver servicios</a>
         </div>
       </div>
-    </footer>
-  </div>
+      <div class="escena" data-vista><span class="mono" aria-hidden="true">Hola.</span><svg class="orb orb--atras" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M-500 0A500 150 0 0 1 500 0"/></svg><img src="assets/img/orbita/avion.webp" alt="" width="982" height="419" loading="lazy" /><svg class="orb orb--frente" viewBox="-500 -150 1000 300" aria-hidden="true"><path pathLength="1" d="M500 0A500 150 0 0 1-500 0"/><circle cx="-453" cy="63" r="10"/></svg></div>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
+  <footer class="pie sf-tinta">
+    <div class="wrap">
+      <div class="pie-grid">
+        <div>
+          <svg class="pie-logo" viewBox="0 0 1449 940" role="img" aria-label="JFL Studio 360"><path fill="#E8614A" d="M352 0H489V415.5C473.9 515.2 464.2 614.1 402 694.5C352.4 753.3 281.6 767.5 209.5 775C134.9 779.6 63 774.1 1.5 745L39.5 593C84.9 607.3 137.6 618.5 188.5 610C259.9 594.1 276.4 524 288 462.5Z"/><path fill="currentColor" d="M489 0H928V165H683V339H886V500H683V773H489ZM1009 0H1203V608H1448V773H1009Z"/><path fill="currentColor" fill-rule="evenodd" d="M62 936.5L38.5 937L37.5 936L32.5 936L31.5 935L25.5 934L14.5 928L9 922.5L9 921.5L5 916.5L5 914.5L2 907.5L2.5 902L14.5 902L17 911.5L21.5 917L29.5 922L31.5 922L35.5 924L39.5 924L40.5 925L61.5 925L62.5 924L66.5 924L67.5 923L69.5 923L78 917.5L82 909.5L82 902.5L81 901.5L81 899.5L72.5 892L68.5 891L62.5 888L59.5 888L58.5 887L52.5 886L51.5 885L48.5 885L47.5 884L39.5 883L38.5 882L32.5 881L26.5 878L24.5 878L15.5 873L8 865.5L6 861.5L6 858.5L5 857.5L5 848.5L6 847.5L7 841.5L10 836.5L16.5 830L25.5 825L28.5 825L29.5 824L32.5 824L33.5 823L40.5 823L41.5 822L53.5 822L54.5 823L60.5 823L61.5 824L65.5 824L66.5 825L68.5 825L79.5 831L87 838.5L91 847.5L91 850.5L92 851.5L91.5 854L79.5 854L78 852.5L78 849.5L76 845.5L70.5 840L62.5 836L60.5 836L59.5 835L54.5 835L53.5 834L39.5 834L38.5 835L34.5 835L33.5 836L28.5 837L23.5 840L20 843.5L18 847.5L18 852.5L17 853.5L18 857.5L19 859.5L25.5 865L29.5 867L31.5 867L34.5 869L37.5 869L41.5 871L44.5 871L45.5 872L49.5 872L50.5 873L57.5 874L61.5 876L64.5 876L65.5 877L73.5 879L84.5 885L91 891.5L94 897.5L95 908.5L94 909.5L94 913.5L93 914.5L93 916.5L90 922.5L80.5 931L76.5 933L68.5 935L67.5 936ZM345 936.5L329.5 937L328.5 936L325.5 936L324.5 935L320.5 934L318.5 932L314.5 930L311 926.5L311 925.5L308 922.5L304 914.5L304 912.5L303 911.5L303 906.5L302 905.5L302.5 851L315 851.5L315 906.5L316 907.5L317 912.5L320 917.5L326.5 923L330.5 925L333.5 925L334.5 926L342.5 926L343.5 925L349.5 924L354.5 921L360 915.5L364 906.5L364 851.5L377 851.5L377 935.5L364.5 936L363.5 924L356.5 931L355.5 931L350.5 935ZM512 936.5L494.5 937L493.5 936L487.5 935L478.5 930L470 921.5L465 912.5L465 910.5L463 906.5L463 902.5L462 901.5L462 885.5L463 884.5L463 880.5L464 879.5L464 877.5L467 870.5L469 868.5L471 864.5L478.5 857L485.5 853L487.5 853L491.5 851L494.5 851L495.5 850L511.5 850L512.5 851L515.5 851L518.5 853L520.5 853L522.5 855L526.5 857L532.5 864L533 817.5L545.5 817L546 935.5L533.5 936L532.5 923L532 924.5L522.5 933L518.5 934L515.5 936ZM785 936.5L766.5 937L765.5 936L759.5 935L753.5 932L751.5 930L750.5 930L741 920.5L740 917.5L737 913.5L737 911.5L735 907.5L735 904.5L734 903.5L734 883.5L735 882.5L735 879.5L738 873.5L738 871.5L740 869.5L742 865.5L750.5 857L757.5 853L759.5 853L763.5 851L766.5 851L767.5 850L783.5 850L784.5 851L788.5 851L789.5 852L791.5 852L797.5 855L804.5 861L805.5 861L810 866.5L815 875.5L816 881.5L817 882.5L817 887.5L818 888.5L818 898.5L817 899.5L817 904.5L816 905.5L816 908.5L812 917.5L807 923.5L807 924.5L799.5 931L791.5 935ZM202 935.5L189 935.5L189 862.5L172 861.5L172.5 851L189 850.5L189.5 821L202 821.5L202.5 851L221 851.5L220.5 862L202 862.5ZM779.5 926L780.5 925L784.5 925L785.5 924L787.5 924L792.5 921L801 911.5L803 907.5L803 905.5L804 904.5L804 900.5L805 899.5L805 887.5L804 886.5L804 882.5L801 875.5L792.5 866L784.5 862L780.5 862L779.5 861L772.5 861L771.5 862L767.5 862L766.5 863L764.5 863L758.5 866L753 871.5L747 883.5L747 888.5L746 889.5L746 897.5L747 898.5L747 903.5L751 912.5L758.5 921L766.5 925L770.5 925L771.5 926ZM508.5 926L509.5 925L513.5 925L514.5 924L516.5 924L521.5 921L530 911.5L532 904.5L533 903.5L533 900.5L534 899.5L534 887.5L533 886.5L533 883.5L532 882.5L530 875.5L521.5 866L513.5 862L501.5 861L500.5 862L496.5 862L495.5 863L493.5 863L487.5 866L480 873.5L479 876.5L477 878.5L477 880.5L475 884.5L475 902.5L476 903.5L477 908.5L480 913.5L487.5 921L495.5 925L499.5 925L500.5 926ZM649 935.5L636 935.5L636.5 851L649 851.5ZM649 836.5L636 836.5L636.5 820L649 820.5Z"/><path fill="#E8614A" fill-rule="evenodd" d="M1093 936.5L1074.5 937L1073.5 936L1070.5 936L1069.5 935L1062.5 933L1060.5 931L1057.5 930L1049 921.5L1045 914.5L1044 908.5L1043 907.5L1043.5 906L1055.5 906L1058 912.5L1065.5 920L1073.5 924L1077.5 924L1078.5 925L1088.5 925L1089.5 924L1093.5 924L1103.5 918L1108 910.5L1108 907.5L1109 906.5L1109 901.5L1108 900.5L1108 897.5L1106 893.5L1099.5 887L1098.5 887L1096.5 885L1094.5 885L1090.5 883L1072 882.5L1072.5 871L1087.5 871L1088.5 870L1091.5 870L1098.5 866L1104 859.5L1104 857.5L1105 856.5L1105 848.5L1104 847.5L1103 843.5L1097.5 838L1090.5 835L1075.5 835L1074.5 836L1071.5 836L1067.5 838L1061 844.5L1059 849.5L1057.5 851L1047.5 851L1046 849.5L1047 848.5L1047 845.5L1050 838.5L1057.5 830L1068.5 824L1070.5 824L1071.5 823L1076.5 823L1077.5 822L1087.5 822L1088.5 823L1093.5 823L1094.5 824L1096.5 824L1103.5 827L1113 835.5L1116 840.5L1116 842.5L1117 843.5L1117 847.5L1118 848.5L1118 854.5L1117 855.5L1117 858.5L1116 859.5L1115 863.5L1113 865.5L1113 866.5L1105.5 874L1102.5 875L1102 876.5L1110.5 881L1118 889.5L1121 896.5L1121 901.5L1122 902.5L1121 903.5L1121 911.5L1117 920.5L1109.5 929L1101.5 934L1099.5 934L1096.5 936ZM1256 936.5L1237.5 937L1236.5 936L1233.5 936L1230.5 934L1228.5 934L1226.5 932L1223.5 931L1214 920.5L1210 912.5L1210 910.5L1207 903.5L1207 899.5L1206 898.5L1206 891.5L1205 890.5L1205 869.5L1206 868.5L1206 861.5L1207 860.5L1207 856.5L1208 855.5L1209 849.5L1216 836.5L1222.5 830L1233.5 824L1235.5 824L1236.5 823L1240.5 823L1241.5 822L1251.5 822L1252.5 823L1257.5 823L1258.5 824L1265.5 826L1277 836.5L1280 841.5L1280 843.5L1282 847.5L1281.5 850L1268.5 850L1267 848.5L1266 844.5L1260.5 838L1253.5 835L1241.5 835L1232.5 839L1227 844.5L1220 858.5L1219 868.5L1218 869.5L1218.5 879L1224.5 872L1232.5 867L1234.5 867L1238.5 865L1242.5 865L1243.5 864L1250.5 864L1251.5 865L1256.5 865L1257.5 866L1262.5 867L1271.5 872L1279 879.5L1283 886.5L1284 892.5L1285 893.5L1285 908.5L1284 909.5L1284 912.5L1280 920.5L1275 925.5L1275 926.5L1273.5 927L1269.5 931L1266.5 932L1264.5 934L1262.5 934L1261.5 935ZM1415 936.5L1397.5 937L1396.5 936L1390.5 935L1383.5 931L1377 924.5L1371 913.5L1371 911.5L1369 907.5L1369 904.5L1368 903.5L1368 898.5L1367 897.5L1367 888.5L1366 887.5L1366 872.5L1367 871.5L1367 861.5L1368 860.5L1368 856.5L1369 855.5L1369 852.5L1370 851.5L1370 848.5L1372 845.5L1372 843.5L1376 836.5L1381.5 830L1389.5 825L1391.5 825L1395.5 823L1399.5 823L1400.5 822L1409.5 822L1410.5 823L1415.5 823L1416.5 824L1421.5 825L1426.5 828L1435 836.5L1440 845.5L1440 847.5L1442 851.5L1443 859.5L1444 860.5L1444 866.5L1445 867.5L1445 892.5L1444 893.5L1444 900.5L1443 901.5L1443 905.5L1442 906.5L1440 914.5L1436 922.5L1426.5 932L1418.5 936ZM1409.5 925L1410.5 924L1416.5 923L1418.5 921L1419.5 921L1425 915.5L1428 910.5L1428 908.5L1430 904.5L1430 901.5L1431 900.5L1431 894.5L1432 893.5L1432 865.5L1431 864.5L1431 859.5L1430 858.5L1429 851.5L1425 843.5L1420.5 839L1412.5 835L1399.5 835L1389.5 840L1386 844.5L1382 852.5L1381 860.5L1380 861.5L1380 868.5L1379 869.5L1379 890.5L1380 891.5L1380 898.5L1381 899.5L1381 903.5L1386 915.5L1394.5 923L1400.5 924L1401.5 925ZM1251.5 925L1252.5 924L1255.5 924L1264.5 919L1270 912.5L1271 908.5L1272 907.5L1272 903.5L1273 902.5L1272 893.5L1269 887.5L1262.5 881L1254.5 877L1249.5 877L1248.5 876L1245.5 876L1244.5 877L1239.5 877L1238.5 878L1233.5 879L1231.5 881L1230.5 881L1224 887.5L1221 894.5L1221 906.5L1225 914.5L1231.5 921L1237.5 924L1240.5 924L1241.5 925Z"/></svg>
+          <p class="texto">Estudio de diseño integral: identidad, producto, web y contenido.</p>
+        </div>
+        <nav class="pie-col" aria-label="Páginas">
+          <p>Páginas</p>
+          <a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="producto.html">Producto</a><a href="trabajos.html">Trabajos</a><a href="estudio.html">Estudio</a><a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="pie-col">
+          <p>Contacto</p>
+          <a href="mailto:jflstudio360@gmail.com">jflstudio360@gmail.com</a>
+          <a href="https://www.instagram.com/jfl.studio360" target="_blank" rel="noopener">Instagram @jfl.studio360</a>
+        </div>
+      </div>
+      <div class="pie-fin">
+        <span>© <span data-year>2026</span> JFL Studio 360, Argentina</span>
+        <a href="#top">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=9"></script>
+  <script src="objeto.js?v=9"></script>
 </body>
 </html>

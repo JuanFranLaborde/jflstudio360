@@ -1,42 +1,49 @@
-JFL Studio 360 — Sitio V8 · Sistema JFL 360
-"Mismo estudio. Otro criterio."
+JFL Studio 360 — Sitio V9 · Órbita
+"Mirá tu marca desde todos los ángulos."
 
-El sitio se rehízo sobre el sistema de diseño del rediseño 2026 (dossier de marca
-y kit de lanzamiento de Instagram), para que la web y las redes se vean como una
-sola marca.
+El sitio traduce a la web la dirección de arte Órbita (Feed JFL Orbita,
+"00 Direccion de arte.md"), para que la web y las redes se vean como una sola marca.
 
-Reglas del sistema aplicadas:
-- Tres superficies: papel (#FBF3E3 / crema #F5E8D0), tinta (#151338) y foto
-  (blanco y negro cálido).
-- Navy #1D2252 es la tinta del texto y el único fondo oscuro.
-- Coral #E8614A como acento: una palabra, una línea o un punto por pieza.
-- Dos familias: Archivo (grotesca, firme y directa) + EB Garamond (serif de firma).
-- Titulares en dos tonos: palabra firme en navy + resto en greige (#857A6B).
-- Sin checks ni íconos: guiones, números y aire.
+Reglas aplicadas:
+- Tres superficies: papel (#FBF3E3), crema (#F5E8D0) y tinta (#151338).
+- Navy #1D2252 para el texto. Coral #E8614A: un solo gesto por placa.
+- Archivo en tres anchos: extra condensado para la palabra monumental, normal
+  para el texto y expandido para titulares. EB Garamond itálica como segunda voz.
+- La palabra va atrás, el sujeto recortado adelante y la órbita pasa por detrás
+  y vuelve por delante.
+- Voz en plural: "Escribinos", "Contanos".
+
+Logo: versión geométrica 2026. En el header va solo "JFL" (a ese tamaño
+"Studio 360" no se lee); la versión completa va en el pie y en la imagen para
+compartir. Los cuatro archivos están en assets/logo/.
 
 Páginas:
-- index.html      Portada, Qué hacemos, Trabajos en foco (carrusel formato 4:5),
-                  Cómo pensamos, Manifiesto y cierre.
-- servicios.html  Las cuatro disciplinas con foto, alcance y qué incluye,
-                  y el proceso "Así nace una marca" en seis etapas.
-- trabajos.html   Índice de proyectos con filtros (Identidad, Producto, Web,
-                  Contenido). Acepta ?f=producto para abrir ya filtrado.
-- estudio.html    El estudio en números, Caso 00 (nos rediseñamos), paleta,
-                  tipografía y formación técnica.
-- contacto.html   Formulario (arma el mail listo para enviar), qué mandarme
-                  y cómo empezamos.
+- index.html      Portada con el puesto Fluente en 3D, las cuatro disciplinas,
+                  Del boceto al objeto, trabajos (carrusel), principios y cierre.
+- servicios.html  Identidad, Producto, Web y Contenido, y el proceso en seis
+                  etapas que completan 360°.
+- producto.html   Diseño industrial: DELTA, Fluente, MAREA y LAVIN con medidas,
+                  planos, despiece y visor 3D. Enlaces directos: #delta, #fluente,
+                  #marea, #lavin.
+- trabajos.html   Proyectos con filtros (acepta ?f=producto) y los perfiles de
+                  Instagram de APEK y Logistic Point.
+- estudio.html    El estudio, formación, el rediseño propio, color y tipografía.
+- contacto.html   Formulario que arma el mail listo para enviar.
 
 Archivos:
-- styles.css   Sistema completo: tokens, superficies, componentes y responsive.
-- script.js    Interacción sin dependencias: intro, tema papel/tinta, menú,
-               apariciones al scroll, números, carrusel, filtros y formulario.
-- assets/img/foto-*.webp  Fotos B/N cálidas tomadas del kit de lanzamiento.
+- styles.css   Sistema completo: tokens, componentes y responsive.
+- script.js    Tema papel/tinta, menú, órbitas, proceso, carrusel, filtros, visor
+               de publicaciones y formulario.
+- objeto.js    Visor 3D propio (WebGL, sin librerías). Si el navegador no tiene
+               WebGL queda la imagen fija.
+- assets/3d/fluente.bin       Malla del puesto Fluente, optimizada para web.
+- assets/planos/              Planos en SVG y PNG. Toman el color de la sección.
+- assets/img/orbita/          Recortes en duotono cálido.
+- assets/img/producto/        Fotos, renders y bocetos de los proyectos.
 
-Notas:
-- Tema "Papel" por defecto; "Tinta" (oscuro) se elige desde el header y se recuerda.
-- Transiciones entre páginas con View Transitions (si el navegador no las soporta,
-  la navegación es normal). Con "reducir movimiento" todo aparece sin animación.
-- La V7 usaba la librería Motion; ya no hace falta. package.json y node_modules
-  quedaron de esa versión y se pueden borrar.
+Para cambiar algo:
+- Al modificar styles.css, script.js u objeto.js, subir el número de "?v=9" en
+  los HTML para que nadie vea la versión vieja guardada en el navegador.
+- package.json y package-lock.json quedaron de la V7 y se pueden borrar.
 
-Sitio estático, sin build. Listo para Netlify (publish = ".").
+Sitio estático, sin build. Listo para Netlify (publish = ".") y Vercel.
